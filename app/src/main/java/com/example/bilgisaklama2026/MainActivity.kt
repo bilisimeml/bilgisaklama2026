@@ -34,6 +34,8 @@ class MainActivity : AppCompatActivity() {
         // name parametresi paket adı alır
         kayitliBilgi = getSharedPreferences("com.example.bilgisaklama2026", MODE_PRIVATE)
 
+        binding.txtSonuc.text = kayitliBilgi.getString("kullanici", "")
+
     }
 
     fun kaydet(view: View) {
