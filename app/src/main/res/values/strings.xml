@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Bilgi Saklama 2026</string>
+    <string name="uygulama_adi">Shared Preferences ile Veri Saklama</string>
+    <string name="ekle">EKLE</string>
+    <string name="sil">SİL</string>
+    <string name="kayitli_kullanici">Kayıtlı kullanıcı : %1$s</string>
+    <string name="et_hint">Kullanıcı adını giriniz</string>
 </resources>
