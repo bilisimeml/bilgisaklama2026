@@ -3,6 +3,7 @@ package com.example.bilgisaklama2026
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -39,6 +40,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun kaydet(view: View) {
+        kaydedilecekIsım = binding.etKullaniciGiris.text.toString()
+
+        if (kaydedilecekIsım.isEmpty()){
+            Toast.makeText(this, "Boş bırakmayınız", Toast.LENGTH_LONG).show()
+            return
+        }
+
+        kayitliBilgi.edit().putString("kullanici", kaydedilecekIsım).apply()
+
+        binding.txtSonuc.text = getString(R.string.kayitli_kullanici, kaydedilecekIsım)
 
     }
 
