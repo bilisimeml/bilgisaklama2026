@@ -57,6 +57,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun sil(view: View) {
+        val silinecekIsim = kayitliBilgi.getString("kullanici", "")
 
+        if (silinecekIsim != ""){
+            kayitliBilgi.edit().remove("kullanici").apply()
+            binding.txtSonuc.text = getString(R.string.kayitli_kullanici, "")
+        }else{
+            Toast.makeText(this, "Silinecek kayıt yok", Toast.LENGTH_LONG).show()
+        }
     }
 }
