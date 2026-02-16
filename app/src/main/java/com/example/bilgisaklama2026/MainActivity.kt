@@ -14,7 +14,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    private var kaydedilecekIsım = ""
+    private var kaydedilecekIsim = ""
 
     private lateinit var kayitliBilgi: SharedPreferences
 
@@ -43,16 +43,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun kaydet(view: View) {
-        kaydedilecekIsım = binding.etKullaniciGiris.text.toString()
+        kaydedilecekIsim = binding.etKullaniciGiris.text.toString()
 
-        if (kaydedilecekIsım.isEmpty()) {
+        if (kaydedilecekIsim.isEmpty()) {
             Toast.makeText(this, "Boş bırakmayınız", Toast.LENGTH_LONG).show()
             return
         }
 
-        kayitliBilgi.edit().putString("kullanici", kaydedilecekIsım).apply()
+        kayitliBilgi.edit().putString("kullanici", kaydedilecekIsim).apply()
 
-        binding.txtSonuc.text = getString(R.string.kayitli_kullanici, kaydedilecekIsım)
+        binding.txtSonuc.text = getString(R.string.kayitli_kullanici, kaydedilecekIsim)
 
     }
 
