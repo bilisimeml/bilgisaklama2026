@@ -16,7 +16,7 @@ class MainActivity : AppCompatActivity() {
 
     private var kaydedilecekIsım = ""
 
-    private lateinit var kayitliBilgi : SharedPreferences
+    private lateinit var kayitliBilgi: SharedPreferences
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,14 +35,17 @@ class MainActivity : AppCompatActivity() {
         // name parametresi paket adı alır
         kayitliBilgi = getSharedPreferences("com.example.bilgisaklama2026", MODE_PRIVATE)
 
-        binding.txtSonuc.text = kayitliBilgi.getString("kullanici", "")
+        binding.txtSonuc.text = getString(
+            R.string.kayitli_kullanici,
+            kayitliBilgi.getString("kullanici", "")
+        )
 
     }
 
     fun kaydet(view: View) {
         kaydedilecekIsım = binding.etKullaniciGiris.text.toString()
 
-        if (kaydedilecekIsım.isEmpty()){
+        if (kaydedilecekIsım.isEmpty()) {
             Toast.makeText(this, "Boş bırakmayınız", Toast.LENGTH_LONG).show()
             return
         }
@@ -53,7 +56,7 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-    fun sil(view: View){
+    fun sil(view: View) {
 
     }
 }
