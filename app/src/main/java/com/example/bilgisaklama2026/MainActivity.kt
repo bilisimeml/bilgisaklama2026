@@ -30,6 +30,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // name parametresi paket adı alır
+        kayitliBilgi = getSharedPreferences("com.example.bilgisaklama2026", MODE_PRIVATE)
+
     }
 
     fun kaydet(view: View) {
